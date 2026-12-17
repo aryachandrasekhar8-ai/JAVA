@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="Sign in to ParkSmart to find available parking, manage your bookings and view your parking tickets.">
+    <title>Sign In | ParkSmart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="ParkSmart home">
+                <div class="brand-icon" aria-hidden="true">P</div>
+                <span>ParkSmart <small class="brand-kicker">SMART PARKING</small></span>
+            </a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="login.html" class="nav-link active" aria-current="page">Sign in</a></li>
+                    <li><a href="register.html" class="nav-link">Create account</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-wrapper login-shell">
+        <div class="login-layout">
+            <section class="login-story" aria-labelledby="welcomeTitle">
+                <span class="login-eyebrow"><span class="status-pulse"></span> YOUR PARKING, SIMPLIFIED</span>
+                <h1 id="welcomeTitle">A smoother start<br>to every journey.</h1>
+                <p class="login-story-copy">Sign in to find your spot, keep your parking ticket close, and get back on your way.</p>
+                <div class="login-benefits">
+                    <div class="login-benefit"><span class="benefit-icon">01</span><div><strong>Find a space</strong><small>Browse availability by floor and vehicle type.</small></div></div>
+                    <div class="login-benefit"><span class="benefit-icon">02</span><div><strong>Book with ease</strong><small>Reserve a spot and receive a digital ticket.</small></div></div>
+                    <div class="login-benefit"><span class="benefit-icon">03</span><div><strong>Stay in control</strong><small>Review your active session and checkout details.</small></div></div>
+                </div>
+                <div class="login-availability"><span class="availability-dot"></span><span>Parking availability updates as bookings change</span></div>
+            </section>
+
+            <section class="auth-card login-card" aria-labelledby="loginTitle">
+                <div class="auth-header login-heading">
+                    <span class="login-lock" aria-hidden="true">↗</span>
+                    <div class="login-eyebrow">WELCOME BACK</div>
+                    <h2 id="loginTitle">Sign in to ParkSmart</h2>
+                    <p>Use your account details to continue.</p>
+                </div>
+
+                <div id="formAlert" aria-live="polite" aria-atomic="true"></div>
+
+                <form id="loginForm" action="login" method="POST" novalidate>
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" name="username" class="form-control login-input"
+                               placeholder="Enter your username" required minlength="3" maxlength="20"
+                               autocomplete="username" autocapitalize="none" spellcheck="false"
+                               aria-describedby="username_error">
+                        <div id="username_error" class="field-error" role="status"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="password-label-row">
+                            <label for="password" class="form-label">Password</label>
+                        </div>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" class="form-control login-input"
+                                   placeholder="Enter your password" required minlength="6"
+                                   autocomplete="current-password" aria-describedby="password_error">
+                            <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+                        </div>
+                        <div id="password_error" class="field-error" role="status"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block login-submit">
+                        <span>Sign in</span><span aria-hidden="true">→</span>
+                    </button>
+                    <p class="login-secure-note"><span aria-hidden="true">●</span> Your account session is protected</p>
+                </form>
+
+                <div class="demo-accounts login-demo">
+                    <div class="demo-title">Try a demo account</div>
+                    <div class="demo-chips">
+                        <button type="button" class="demo-chip" data-user="sarah" data-pass="sarah123" title="Fill the Sarah driver demo account">Sarah <span>Driver</span></button>
+                        <button type="button" class="demo-chip" data-user="alex_ev" data-pass="alex123" title="Fill the EV driver demo account">Alex <span>EV driver</span></button>
+                        <button type="button" class="demo-chip" data-user="admin" data-pass="admin123" title="Fill the administrator demo account">Admin <span>Staff</span></button>
+                    </div>
+                </div>
+
+                <div class="form-footer login-register-prompt">New to ParkSmart? <a href="register.html">Create an account</a></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="login-footer"><div class="container"><p>ParkSmart <span>·</span> Smart Parking Management System</p></div></footer>
+    <script src="js/validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver &amp; Vehicle Registration - Smart Parking</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🚗</div>
+                <span>ParkSmart <small style="font-size: 0.75rem; color: var(--accent-cyan); font-weight: normal;">IoT</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="register.html" class="nav-link active">Register</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="auth-wrapper" style="padding: 30px 20px;">
+        <div class="auth-card" style="max-width: 620px;">
+            
+            <div class="auth-header">
+                <div style="font-size: 2.2rem; margin-bottom: 8px;">📋</div>
+                <h2>Register Vehicle &amp; Driver</h2>
+                <p>Create your smart parking account for instant automated access</p>
+            </div>
+
+            <!-- Dynamic Alert Placeholder -->
+            <div id="formAlert"></div>
+
+            <!-- Registration Form (Phase 3 & 4) -->
+            <form id="registerForm" action="register" method="POST" novalidate>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg_username" class="form-label">Username *</label>
+                        <input type="text" id="reg_username" name="username" class="form-control" 
+                               placeholder="e.g. rahul_k" required autocomplete="username">
+                        <div id="reg_username_error" class="field-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_password" class="form-label">Password * (Min 6 chars)</label>
+                        <input type="password" id="reg_password" name="password" class="form-control" 
+                               placeholder="••••••••" required autocomplete="new-password">
+                        <div id="reg_password_error" class="field-error"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_fullName" class="form-label">Full Name *</label>
+                    <input type="text" id="reg_fullName" name="fullName" class="form-control" 
+                           placeholder="e.g. Rahul Kumar" required>
+                    <div id="reg_fullName_error" class="field-error"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg_email" class="form-label">Email Address *</label>
+                        <input type="email" id="reg_email" name="email" class="form-control" 
+                               placeholder="rahul@example.com" required autocomplete="email">
+                        <div id="reg_email_error" class="field-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="reg_phone" name="phoneNumber" class="form-control" 
+                               placeholder="9876543210" required>
+                        <div id="reg_phone_error" class="field-error"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg_vehicle" class="form-label">License Plate Number *</label>
+                        <input type="text" id="reg_vehicle" name="vehicleNumber" class="form-control" 
+                               placeholder="e.g. KA-01-AB-1234" required style="text-transform: uppercase;">
+                        <div id="reg_vehicle_error" class="field-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_vehicleType" class="form-label">Vehicle Type *</label>
+                        <select id="reg_vehicleType" name="vehicleType" class="form-control" style="cursor: pointer;">
+                            <option value="Sedan">Sedan (Standard)</option>
+                            <option value="SUV">SUV / Large Vehicle</option>
+                            <option value="EV">Electric Vehicle (EV)</option>
+                            <option value="Compact">Compact / Hatchback</option>
+                            <option value="Two-Wheeler">Two-Wheeler / Bike</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="padding: 13px; font-size: 1rem; margin-top: 10px;">
+                    ✨ Complete Registration
+                </button>
+
+                <div class="form-footer">
+                    Already registered? 
+                    <a href="login.html">Sign In Here</a>
+                </div>
+            </form>
+
+            <!-- Phase 3 Requirement: JSON Data Representation Preview -->
+            <div style="margin-top: 28px; border-top: 1px solid var(--border-color); padding-top: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase;">
+                        📦 Phase 3: Live JSON Payload Preview
+                    </span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Updates in real-time</span>
+                </div>
+                <pre id="jsonPreview" class="json-viewer"></pre>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Smart Parking Management System • Phase 3 Client-Side Interaction &amp; JSON Representation</p>
+        </div>
+    </footer>
+
+    <!-- Client-Side Validation Script -->
+    <script src="js/validation.js"></script>
+
+</body>
+</html>
